@@ -279,3 +279,22 @@ share pc audio multiple earbuds, bluetooth multi device audio,
 windows bluetooth dual output, play audio two headphones windows,
 simultaneous bluetooth audio, multi bluetooth audio windows free
 -->
+# Max-Paire
+
+**Connect multiple Bluetooth earbuds to one Windows PC and hear audio on all of them simultaneously.**
+
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg)
+
+## Why Max-Paire?
+Windows natively routes audio to only one Bluetooth output device at a time. Max-Paire solves this without requiring expensive hardware splitters or paid third-party drivers—making it easy for two or more people to watch movies, listen to music, or share audio from a single PC.
+
+## Features
+* Multi-device Bluetooth audio output on Windows
+* Lightweight and completely free / open source
+* Simple setup with no complex virtual cable routing
+
+## Getting Started
+1. Clone this repository:
+   ```bash
+   git clone [https://github.com/maheshmaximusmax/Max-Paire.git](https://github.com/maheshmaximusmax/Max-Paire.git)

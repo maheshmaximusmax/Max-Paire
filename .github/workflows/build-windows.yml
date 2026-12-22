@@ -23,7 +23,7 @@ jobs:
       - name: Install test dependencies
         run: pip install pytest Pillow
       - name: Run unit tests
-        run: pytest -v
+        run: python -m pytest -v
 
   build-windows:
     name: Build Windows x64 Installer & EXE
@@ -45,7 +45,7 @@ jobs:
         run: python scripts/make_icon.py
 
       - name: Run unit tests on Windows
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Build onedir bundle (for Setup installer)
         env:

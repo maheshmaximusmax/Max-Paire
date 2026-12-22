@@ -1,0 +1,6 @@
+# Python 3.12 (Windows x64) runtime dependencies for Max Paire v2.0
+# Deliberately excludes numpy/OpenBLAS (~25 MB bloat & AVX2 crash risk).
+pyaudiowpatch>=0.2.12.6,<0.3
+customtkinter>=5.2.2,<6
+pystray>=0.19.5,<1
+Pillow>=10.0.0,<12

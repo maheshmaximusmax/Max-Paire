@@ -2,73 +2,81 @@
   <img src="app_icon.png" alt="Max Paire Logo" width="120">
 </p>
 
-<h1 align="center">Max Pair</h1>
+<h1 align="center">Max Paire v2.0</h1>
 
 <p align="center">
-  <strong>Connect multiple Bluetooth earbuds to one PC — hear audio on all of them!</strong>
+  <strong>Connect multiple Bluetooth earbuds & speakers to one Windows PC — hear audio on all of them in sync!</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/maheshmaximusmax/max-paire/releases/latest"><img src="https://img.shields.io/github/v/release/maheshmaximusmax/max-paire?style=for-the-badge&color=7C3AED&label=Download" alt="Download"></a>
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D4?style=for-the-badge&logo=windows" alt="Windows">
+  <a href="https://github.com/maheshmaximusmax/Max-Paire/releases/latest"><img src="https://img.shields.io/github/v/release/maheshmaximusmax/Max-Paire?style=for-the-badge&color=7C3AED&label=Download" alt="Download"></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D4?style=for-the-badge&logo=windows" alt="Windows">
   <img src="https://img.shields.io/badge/Price-Free-00C853?style=for-the-badge" alt="Free">
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License">
 </p>
 
 <p align="center">
-  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-download--install">Download</a> •
+  <a href="#-whats-new-in-v20">What's New</a> •
   <a href="#-features">Features</a> •
-  <a href="#-download">Download</a> •
   <a href="#-how-it-works">How It Works</a> •
-  <a href="#-faq">FAQ</a>
+  <a href="#-troubleshooting">Troubleshooting</a> •
+  <a href="#-build-from-source">Build from Source</a>
 </p>
 
 ---
 
 ## 😤 The Problem
 
-You have **2 Bluetooth earbuds** (or speakers) and want to listen to the **same audio** on both from your Windows PC.
+You have **2 or more Bluetooth earbuds** (or speakers) and want to listen to the **same audio** on all of them from your Windows laptop — but Windows only plays audio to **one device at a time**.
 
-But Windows only lets you play audio on **ONE device at a time!**
+## 🎉 The Solution — Max Paire v2.0
 
-## 🎉 The Solution — Max Paire
-
-**Max Paire** mirrors your PC audio to **2, 3, 4, or more** Bluetooth earbuds/speakers at the same time. Zero lag. Clean audio. One click.
-
-> 🎧 Watch a movie with your friend — both wearing your own earbuds
-> 🎵 Play music on two Bluetooth speakers at a party
-> 🎮 Game together with shared audio on separate earbuds
-> 📺 Share YouTube/Netflix audio without splitting earbuds
+**Max Paire** mirrors your Windows audio to **2, 3, 4, or more** Bluetooth earbuds, headphones, or speakers simultaneously — with zero ads, zero tracking, and a real **one-click installer** that works cleanly across Windows 10 & 11 laptops without requiring administrator privileges.
 
 ---
 
-## 🚀 Quick Start
+## 📥 Download & Install
 
-### For Everyone (No coding needed!)
+Go to [**Releases**](https://github.com/maheshmaximusmax/Max-Paire/releases/latest) and choose:
 
-1. **Download** → Go to [**Releases**](https://github.com/maheshmaximusmax/max-paire/releases/latest) and download `MaxPaire.exe`
-2. **Pair** your earbuds in Windows Bluetooth Settings
-3. **Run** `MaxPaire.exe` — it auto-detects your earbuds
-4. **Click** `Start Sync` — done! Both earbuds play audio! 🎶
+| File | Best For |
+|------|----------|
+| **`MaxPaire-Setup.exe`** *(Recommended)* | **One-click installer** — no admin prompt needed, installs to `%LOCALAPPDATA%\Programs\MaxPaire`, adds Start Menu + Desktop shortcut, clean uninstaller in Add/Remove Programs, instant startup |
+| **`MaxPaire-Portable.exe`** | Single portable file — no installation needed |
+| **`SHA256SUMS.txt`** | Verify file integrity |
 
-That's it. No installation needed. Just download and run.
+**Requirements:** Windows 10 (1809+) or Windows 11, 64-bit. No Python or extra runtimes required!
 
-### Want to install it properly? (Optional)
+### Quick Start
+1. Pair & connect your earbuds in **Windows Settings → Bluetooth**
+2. Run **`MaxPaire-Setup.exe`** (one click, installs in seconds!)
+3. Launch **Max Paire** → click **Auto-Add BT** (or **+ Add Device** to search & multi-select)
+4. Click **Start Sync** — all earbuds play together! 🎶
 
-https://youtu.be/OhkHM6gbjKA
+---
 
-📺 **[Watch the install walkthrough on YouTube](https://youtu.be/OhkHM6gbjKA)**
+## 🚀 What's New in v2.0
 
-[![Watch the installation video](https://img.youtube.com/vi/OhkHM6gbjKA/maxresdefault.jpg)](https://youtu.be/OhkHM6gbjKA)
+### Universal Windows Compatibility Fixes
+- **Real One-Click Installer (`MaxPaire-Setup.exe`)** — built with Inno Setup (`PrivilegesRequired=lowest`, zero UAC prompt, proper Add/Remove Programs entry, instant `--onedir` launch instead of slow temp extraction).
+- **Removed silent PowerShell self-copy installer** that triggered Defender / SmartScreen / AppLocker blocks on other laptops.
+- **Switched from Python 3.14 + NumPy/OpenBLAS (~25 MB bloat & AVX2 crash risk) to Python 3.12 x64 + C-speed `audioop`** — smaller, faster, and dramatically more compatible across Intel/AMD Windows laptops.
+- **Fixed WASAPI Loopback & Format Failures** — uses `pyaudiowpatch`'s official `get_wasapi_loopback_analogue_by_dict()` instead of brittle string matching, negotiates `paInt16` and `paFloat32`, downmixes 5.1/7.1 surround sound to stereo, and supports mixed sample rates (44.1 / 48 / 96 kHz).
+- **Fixed Audio Crackling, Static & Drift** — replaced raw deque chunk passing with a thread-safe byte-exact `PCMBuffer` featuring stateful resampling, drift trimming, and smooth underrun fade-to-zero.
+- **No More Silent Crashes** — rotating UTF-8 log file (`%LOCALAPPDATA%\MaxPaire\maxpaire.log`), native Windows error dialogs, single-instance guard, and PerMonitorV2 DPI scaling manifest.
+- **100% Open & Reproducible Build** — full source code, tests, `BUILD.bat`, and GitHub Actions Windows CI workflow published in this repository (resolves [#2](https://github.com/maheshmaximusmax/Max-Paire/issues/2)).
 
-
-1. Download `MaxPaire_Installer.zip` from [Releases](https://github.com/maheshmaximusmax/max-paire/releases/latest)
-2. Extract and run `INSTALL.bat`
-3. Now you have:
-   - Desktop shortcut
-   - Start Menu entry (search "Max Paire")
-   - System tray icon
-   - Shows in Add/Remove Programs
+### UI & Feature Upgrades
+- **Modern Redesigned UI** — clean dark/light theme cards, crisp Segoe UI typography, live master & per-device audio level meters, and a guided 3-step empty state.
+- **Per-Device Volume (`0–150%`) & Mute** + **Master Volume & Mute All** (`Ctrl+M`).
+- **Per-Device Lip-Sync Delay (`0–500 ms`)** — align two different earbud brands perfectly!
+- **Latency Mode Selector** — switch between `Low (~25ms)`, `Balanced (~50ms)`, and `Stable (~100ms)`.
+- **Built-in Test Chime** — click **Test** on any device card to verify audio instantly.
+- **Smart Add Device Dialog** — live search, multi-select checkboxes, one-click **Auto-Add BT**, and Hands-Free / Virtual device filters.
+- **Auto-Reconnect** — automatically recovers when a Bluetooth earbud drops and reconnects.
+- **Start with Windows** — clean `HKCU\...\Run` toggle (minimized to system tray, zero admin needed).
+- **Diagnostics Report** — one-click **Copy Report** inside Settings (or run `MaxPaire.exe --diag`).
 
 ---
 
@@ -76,225 +84,98 @@ https://youtu.be/OhkHM6gbjKA
 
 | Feature | Description |
 |---------|-------------|
-| 🎧 **Multi-Device** | Connect 2, 3, 4+ earbuds or speakers at once |
-| ⚡ **Zero Lag** | PortAudio C-level callbacks — audio runs in native code, not Python |
-| 🌙 **Dark / Light Theme** | Beautiful modern UI with theme toggle |
-| 📌 **System Tray** | Minimizes to tray — always accessible from taskbar |
-| 🔄 **Auto-Detect** | Automatically finds your Bluetooth devices |
-| 🔊 **Any Brand** | Works with ANY Bluetooth earbuds — Sony, JBL, boAt, AirPods, Samsung, etc. |
-| 🆓 **100% Free** | No ads, no premium, no subscription. Free forever. |
-| 📦 **Portable** | Single .exe file. No installation required. |
-| 🔒 **Safe** | Open source. No data collection. No internet needed. |
-
----
-
-## 📥 Download
-
-### 👉 [Click here to download MaxPaire.exe](https://github.com/maheshmaximusmax/max-paire/releases/latest)
-
-| File | Description |
-|------|-------------|
-| `MaxPaire.exe` | Just download and run — works instantly |
-| `MaxPaire_Installer.zip` | Includes installer for desktop shortcut + Start Menu |
-
-**Requirements:** Windows 10 or 11. That's it!
+| 🎧 **Multi-Device** | Mirror audio to 2, 3, 4+ earbuds or speakers simultaneously |
+| 🎚️ **Per-Device Controls** | Individual volume, mute, lip-sync delay, live level meter & test chime |
+| ⚡ **Smooth & Reliable** | Byte-exact ring buffer + stateful resampling + float32/surround support |
+| 🔄 **Auto-Reconnect** | Recovers automatically from Bluetooth dropouts |
+| 🌙 **Dark / Light Theme** | Modern CustomTkinter UI with High-DPI scaling (100%–200%) |
+| 📌 **System Tray** | Start/stop sync, mute all, or restore right from the taskbar |
+| 🔒 **Private & Offline** | Zero ads, zero tracking, zero audio recorded or uploaded |
 
 ---
 
 ## 🧠 How It Works
 
+```text
+Your Windows PC plays audio
+       ↓
+Default output (Earbud A) plays normally
+       ↓
+Max Paire captures it via WASAPI loopback (int16 or float32, any channels)
+       ↓
+Stateful resampling + per-device gain & lip-sync delay buffer
+       ↓
+Mirrors to Earbud B, C, D... in real time! 🎶
 ```
-Your PC plays audio
-       ↓
-Windows sends to DEFAULT earbud (Earbud A) ← plays normally
-       ↓
-Max Paire captures that audio (WASAPI loopback)
-       ↓
-Sends it to Earbud B, C, D... ← plays the same audio!
-       ↓
-ALL earbuds hear the same thing! 🎶
-```
-
-**In simple words:**
-- Earbud A = your normal Windows audio device (plays audio like usual)
-- Earbud B, C, D = Max Paire copies the audio and sends it to these
-- Result = everyone hears the same thing!
 
 ---
 
-## 📖 Step-by-Step Guide (Super Easy!)
+## 🔧 Troubleshooting
 
-### Step 1: Pair Your Earbuds
-
-Open **Windows Settings** → **Bluetooth** → Pair both earbuds one by one.
-
-### Step 2: Set One as Default
-
-Open **Windows Settings** → **Sound** → Set one earbud as your output device.
-
-### Step 3: Open Max Paire
-
-Double-click `MaxPaire.exe`. It will show:
-- Your **default earbud** at the top (Earbud A)
-- Your **other earbuds** in the list below (auto-detected!)
-
-### Step 4: Click Start Sync
-
-Press the big purple **Start Sync** button. Done! 🎉
-
-Both earbuds now play the same audio. Open YouTube, Spotify, a movie — anything. Both hear it.
-
-### Step 5: Enjoy!
-
-- To stop: click **Stop Sync**
-- To minimize: click **X** (goes to system tray)
-- To switch theme: use the **Dark/Light toggle** at the top
-
----
-
-## ❓ FAQ
-
-<details>
-<summary><strong>Can I connect more than 2 earbuds?</strong></summary>
-
-Yes! Click **+ Add Device** to add 3, 4, or more earbuds/speakers. There's no limit.
-</details>
-
-<details>
-<summary><strong>Will this work with ANY Bluetooth earbuds?</strong></summary>
-
-Yes! Max Paire works with any brand — Sony, JBL, boAt, Samsung Galaxy Buds, AirPods (on Windows), Realme, OnePlus, Noise, and any others.
-</details>
-
-<details>
-<summary><strong>Is there any delay/lag?</strong></summary>
-
-Almost zero! Max Paire uses PortAudio C-level callbacks which run in native code (not Python). The delay is about 20-40ms which is unnoticeable.
-</details>
-
-<details>
-<summary><strong>Does it use the internet?</strong></summary>
-
-No! Max Paire is 100% offline. It doesn't connect to the internet, doesn't collect data, doesn't show ads.
-</details>
-
-<details>
-<summary><strong>Windows SmartScreen shows a warning — is it safe?</strong></summary>
-
-Yes, it's completely safe. The warning appears because the exe isn't code-signed (that costs $200/year). Just click **"More info"** → **"Run anyway"**. The entire source code is open — you can verify it yourself!
-</details>
-
-<details>
-<summary><strong>My earbuds show as "Hands-Free AG Audio" — should I use that?</strong></summary>
-
-No! That's the call/mic profile (8kHz mono = terrible quality). Always pick the **"Stereo"** or **"Headphones"** version of your earbuds.
-</details>
-
-<details>
-<summary><strong>Can I use this with wired headphones too?</strong></summary>
-
-Yes! Max Paire works with any audio output device — Bluetooth earbuds, Bluetooth speakers, wired headphones, USB audio devices, etc.
-</details>
-
-<details>
-<summary><strong>Will this increase my Bluetooth range?</strong></summary>
-
-No, Bluetooth range is a hardware limitation (usually 10 meters). But Max Paire uses large audio buffers, so brief signal drops won't cause crackling.
-</details>
+- **Windows SmartScreen warning:** The installer is unsigned (EV code signing costs \$200+/yr). Click **More info → Run anyway**. Every release is built transparently by GitHub Actions from this public source code and ships with `SHA256SUMS.txt`.
+- **Crackling or drops on Bluetooth:** Switch **Latency** at the bottom from `Low` to **`Balanced`** or **`Stable`**.
+- **Muddy / telephone audio quality:** Make sure you selected the **Stereo / Headphones** device, **not** `Hands-Free AG Audio`.
+- **No sound captured:** Ensure your primary earbud is set as the default output in Windows Sound Settings, and try disabling Spatial Audio / Exclusive Mode if needed.
+- **Reporting an issue:** Open **Settings → Diagnostics Report → Copy Report** (or run `MaxPaire.exe --diag` from Command Prompt) and paste it into a [GitHub Issue](https://github.com/maheshmaximusmax/Max-Paire/issues).
 
 ---
 
 ## 🛠️ Build from Source
 
-If you want to build the exe yourself:
+### Requirements
+- Windows 10/11 (64-bit)
+- Python 3.12 (64-bit)
+- *(Optional)* [Inno Setup 6](https://jrsoftware.org/isinfo.php) to compile `MaxPaire-Setup.exe`
 
-```bash
-# 1. Clone this repo
-git clone https://github.com/maheshmaximusmax/max-paire.git
-cd max-paire
-
-# 2. Install Python (if you don't have it)
-# Download from https://python.org
-
-# 3. Run the build script
+### One-Click Build
+```bat
+git clone https://github.com/maheshmaximusmax/Max-Paire.git
+cd Max-Paire
 BUILD.bat
-# This installs dependencies and creates MaxPaire.exe in the dist/ folder
-
-# 4. (Optional) Install as a proper Windows app
-INSTALL.bat
 ```
 
-### Dependencies (installed automatically by BUILD.bat)
-- `pyaudiowpatch` — WASAPI audio capture
-- `customtkinter` — Modern UI
-- `pystray` + `Pillow` — System tray icon
-- `numpy` — Audio resampling
-- `pyinstaller` — EXE packaging
+Outputs:
+- `dist\MaxPaire\MaxPaire.exe` (onedir bundle)
+- `dist\MaxPaire-Portable.exe` (single-file portable executable)
+- `dist\installer\MaxPaire-Setup.exe` (one-click installer, if Inno Setup 6 is installed)
 
----
+### Automated CI/CD
+Every push and pull request runs [.github/workflows/build-windows.yml](.github/workflows/build-windows.yml):
+1. Runs `pytest` on Linux and Windows
+2. Builds `MaxPaire-Setup.exe` and `MaxPaire-Portable.exe` on `windows-latest` (Python 3.12 x64)
+3. Smoke-tests both executables (`--version` and `--diag`)
+4. Generates `SHA256SUMS.txt` and uploads build artifacts (auto-publishes on `v*` tags!)
 
-## 🤝 Contributing
-
-Want to make Max Paire better? Feel free to:
-
-1. Fork this repo
-2. Make your changes
-3. Submit a Pull Request
-
-Ideas for contributions:
-- macOS / Linux support
-- Auto-reconnect when earbuds disconnect
-- Volume control per device
-- Audio delay adjustment for lip-sync
+### Project Layout
+```text
+Max-Paire/
+├── app.py                        # Top-level launcher
+├── max_paire/
+│   ├── __init__.py               # Version & app metadata
+│   ├── __main__.py               # CLI flags, crash hooks, single-instance guard
+│   ├── audio_math.py             # Zero-numpy DSP, resampler, PCMBuffer, test chime
+│   ├── config.py                 # Atomic settings JSON, presets, rotating logger
+│   ├── devices.py                # Classification, dedupe, WASAPI loopback lookup
+│   ├── engine.py                 # Thread-safe multi-device WASAPI sync engine
+│   ├── ui.py                     # Modern CustomTkinter UI & system tray
+│   └── win_utils.py              # DPI, COM, startup registry, native error dialogs
+├── packaging/
+│   ├── app.manifest              # Windows 10/11 PerMonitorV2 & asInvoker manifest
+│   ├── installer.iss             # Inno Setup 6 one-click per-user installer
+│   ├── max_paire.spec            # PyInstaller spec (onedir & onefile)
+│   └── version_info.txt          # Windows PE version metadata
+├── scripts/make_icon.py          # Reproducible multi-size .ico generator
+├── tests/                        # Unit & end-to-end audio engine tests
+├── BUILD.bat                     # Local Windows build script
+└── .github/workflows/build-windows.yml
+```
 
 ---
 
 ## 📄 License
 
-MIT License — Free to use, modify, and share. See [LICENSE](LICENSE) for details.
-
----
-
-## ⭐ Like it? Star this repo!
-
-If Max Paire helped you, please give it a ⭐ star on GitHub! It helps others find this tool.
-
----
+MIT License — free to use, modify, and share. See [LICENSE](LICENSE).
 
 <p align="center">
   <strong>Made with 💜 by <a href="https://github.com/maheshmaximusmax">Max</a></strong>
 </p>
-
-<!-- SEO Keywords (for GitHub search) -->
-<!--
-connect two earbuds to one pc, connect 2 bluetooth earbuds to laptop,
-dual earbuds windows, multiple bluetooth headphones one computer,
-share audio two earbuds pc, bluetooth audio splitter windows software,
-mirror audio multiple devices, play sound two bluetooth speakers,
-connect two bluetooth headphones windows 10 windows 11,
-dual audio bluetooth pc laptop, two earbuds one laptop,
-pair multiple bluetooth earbuds, audio to multiple bluetooth devices,
-free bluetooth audio splitter, connect 2 wireless earbuds to pc,
-share pc audio multiple earbuds, bluetooth multi device audio,
-windows bluetooth dual output, play audio two headphones windows,
-simultaneous bluetooth audio, multi bluetooth audio windows free
--->
-# Max-Paire
-
-**Connect multiple Bluetooth earbuds to one Windows PC and hear audio on all of them simultaneously.**
-
-![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg)
-
-## Why Max-Paire?
-Windows natively routes audio to only one Bluetooth output device at a time. Max-Paire solves this without requiring expensive hardware splitters or paid third-party drivers—making it easy for two or more people to watch movies, listen to music, or share audio from a single PC.
-
-## Features
-* Multi-device Bluetooth audio output on Windows
-* Lightweight and completely free / open source
-* Simple setup with no complex virtual cable routing
-
-## Getting Started
-1. Clone this repository:
-   ```bash
-   git clone [https://github.com/maheshmaximusmax/Max-Paire.git](https://github.com/maheshmaximusmax/Max-Paire.git)
